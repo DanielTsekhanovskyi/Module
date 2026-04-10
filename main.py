@@ -10,3 +10,7 @@ def read_data(file_path: str) -> list[dict]:
                 population = int(parts[2].strip())
                 data.append({"country": country, "area": area, "population": population})
     return data
+
+def sort_by_area(data: list[dict], reverse: bool = False) -> list[dict]:
+    """Сортує дані за площею."""
+    return sorted(data, key=lambda x: x['area'], reverse=reverse)
