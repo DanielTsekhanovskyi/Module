@@ -14,3 +14,7 @@ def read_data(file_path: str) -> list[dict]:
 def sort_by_area(data: list[dict], reverse: bool = False) -> list[dict]:
     """Сортує дані за площею."""
     return sorted(data, key=lambda x: x['area'], reverse=reverse)
+
+def sort_by_population(data: list[dict], reverse: bool = False) -> list[dict]:
+    """Сортує дані за кількістю населення."""
+    return sorted(data, key=lambda x: x['population'], reverse=reverse)
