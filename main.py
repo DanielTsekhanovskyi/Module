@@ -1,5 +1,5 @@
-def read_data(file_path: str) -> list[dict]:
-    """Зчитує дані з файлу та повертає список словників."""
+п»їdef read_data(file_path: str) -> list[dict]:
+    """Р—С‡РёС‚СѓС” РґР°РЅС– Р· С„Р°Р№Р»Сѓ С‚Р° РїРѕРІРµСЂС‚Р°С” СЃРїРёСЃРѕРє СЃР»РѕРІРЅРёРєС–РІ."""
     data = []
     with open(file_path, 'r', encoding='utf-8') as file:
         for line in file:
@@ -12,9 +12,9 @@ def read_data(file_path: str) -> list[dict]:
     return data
 
 def sort_by_area(data: list[dict], reverse: bool = False) -> list[dict]:
-    """Сортує дані за площею."""
+    """РЎРѕСЂС‚СѓС” РґР°РЅС– Р·Р° РїР»РѕС‰РµСЋ."""
     return sorted(data, key=lambda x: x['area'], reverse=reverse)
 
 def sort_by_population(data: list[dict], reverse: bool = False) -> list[dict]:
-    """Сортує дані за кількістю населення."""
+    """РЎРѕСЂС‚СѓС” РґР°РЅС– Р·Р° РєС–Р»СЊРєС–СЃС‚СЋ РЅР°СЃРµР»РµРЅРЅСЏ."""
     return sorted(data, key=lambda x: x['population'], reverse=reverse)

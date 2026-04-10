@@ -1,10 +1,10 @@
-import pytest
+п»їimport pytest
 import os
 from main import read_data, sort_by_area, sort_by_population
 
 @pytest.fixture
 def sample_file(tmp_path):
-    """Фікстура для створення тимчасового файлу з тестовими даними."""
+    """Р¤С–РєСЃС‚СѓСЂР° РґР»СЏ СЃС‚РІРѕСЂРµРЅРЅСЏ С‚РёРјС‡Р°СЃРѕРІРѕРіРѕ С„Р°Р№Р»Сѓ Р· С‚РµСЃС‚РѕРІРёРјРё РґР°РЅРёРјРё."""
     file_path = tmp_path / "test_data.txt"
     content = "Ukraine, 603628, 41000000\nGermany, 357022, 83000000\nFrance, 551695, 67000000"
     file_path.write_text(content, encoding='utf-8')
@@ -12,7 +12,7 @@ def sample_file(tmp_path):
 
 @pytest.fixture
 def parsed_data():
-    """Фікстура, що повертає вже розпарсені дані."""
+    """Р¤С–РєСЃС‚СѓСЂР°, С‰Рѕ РїРѕРІРµСЂС‚Р°С” РІР¶Рµ СЂРѕР·РїР°СЂСЃРµРЅС– РґР°РЅС–."""
     return [
         {"country": "Ukraine", "area": 603628.0, "population": 41000000},
         {"country": "Germany", "area": 357022.0, "population": 83000000},
@@ -26,16 +26,16 @@ def test_read_data(sample_file):
     assert data[1]["area"] == 357022.0
 
 @pytest.mark.parametrize("reverse, expected_first", [
-    (False, "Germany"),  # Найменша площа
-    (True, "Ukraine")    # Найбільша площа
+    (False, "Germany"),  # РќР°Р№РјРµРЅС€Р° РїР»РѕС‰Р°
+    (True, "Ukraine")    # РќР°Р№Р±С–Р»СЊС€Р° РїР»РѕС‰Р°
 ])
 def test_sort_by_area(parsed_data, reverse, expected_first):
     sorted_data = sort_by_area(parsed_data, reverse=reverse)
     assert sorted_data[0]["country"] == expected_first
 
 @pytest.mark.parametrize("reverse, expected_first", [
-    (False, "Ukraine"),  # Найменше населення
-    (True, "Germany")    # Найбільше населення
+    (False, "Ukraine"),  # РќР°Р№РјРµРЅС€Рµ РЅР°СЃРµР»РµРЅРЅСЏ
+    (True, "Germany")    # РќР°Р№Р±С–Р»СЊС€Рµ РЅР°СЃРµР»РµРЅРЅСЏ
 ])
 def test_sort_by_population(parsed_data, reverse, expected_first):
     sorted_data = sort_by_population(parsed_data, reverse=reverse)
